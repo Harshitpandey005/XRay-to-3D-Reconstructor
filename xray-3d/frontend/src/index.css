@@ -1,0 +1,61 @@
+/* ── Global Reset & Variables ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-void:    #030810;
+  --bg-panel:   #080f1e;
+  --bg-card:    #0c1628;
+  --bg-hover:   #111f38;
+  --border:     rgba(0, 200, 255, 0.12);
+  --border-hi:  rgba(0, 200, 255, 0.35);
+  --cyan:       #00c8ff;
+  --cyan-dim:   #0084aa;
+  --cyan-glow:  rgba(0, 200, 255, 0.15);
+  --amber:      #ffad2e;
+  --green:      #00e5a0;
+  --red:        #ff4d6a;
+  --text-hi:    #e8f4ff;
+  --text-mid:   #7fa8cc;
+  --text-lo:    #3a5a7a;
+  --mono:       'Space Mono', monospace;
+  --sans:       'DM Sans', sans-serif;
+  --r-sm:       6px;
+  --r-md:       10px;
+  --r-lg:       16px;
+}
+
+html, body { height: 100%; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg-void);
+  color: var(--text-hi);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Subtle scanline overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ── Scrollbars ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar             { width: 6px; height: 6px; }
+::-webkit-scrollbar-track       { background: var(--bg-panel); }
+::-webkit-scrollbar-thumb       { background: var(--cyan-dim); border-radius: 3px; }
+
+/* ── Utilities ────────────────────────────────────────────────────────────── */
+.mono  { font-family: var(--mono); }
+.glow  { text-shadow: 0 0 12px var(--cyan); }

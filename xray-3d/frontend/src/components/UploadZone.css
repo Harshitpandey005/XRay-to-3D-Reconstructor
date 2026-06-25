@@ -1,0 +1,99 @@
+.drop-zone {
+  border: 2px dashed var(--border-hi);
+  border-radius: var(--r-md);
+  padding: 40px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.drop-zone::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, var(--cyan-glow), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.drop-zone:hover::before,
+.drop-zone.active::before {
+  opacity: 1;
+}
+
+.drop-zone.active {
+  border-color: var(--cyan);
+  background: rgba(0, 200, 255, 0.04);
+}
+
+.drop-zone.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.drop-icon {
+  font-size: 32px;
+  margin-bottom: 12px;
+  color: var(--cyan);
+  transition: transform 0.2s;
+}
+
+.drop-zone.active .drop-icon {
+  transform: scale(1.2);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg) scale(1.2); } }
+
+.drop-primary {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-hi);
+  margin-bottom: 6px;
+}
+
+.drop-secondary {
+  font-size: 12px;
+  color: var(--text-mid);
+}
+
+.link-text {
+  color: var(--cyan);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.drop-badge {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 4px 12px;
+  background: rgba(0, 200, 255, 0.1);
+  border: 1px solid var(--border-hi);
+  border-radius: 99px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--cyan);
+}
+
+.drop-error {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--red);
+  padding: 8px 12px;
+  background: rgba(255, 77, 106, 0.08);
+  border-radius: var(--r-sm);
+  border: 1px solid rgba(255, 77, 106, 0.2);
+}
+
+.upload-hint {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--text-mid);
+  padding: 8px 12px;
+  background: rgba(255, 173, 46, 0.06);
+  border: 1px solid rgba(255, 173, 46, 0.2);
+  border-radius: var(--r-sm);
+}
