@@ -1,4 +1,3 @@
-# XRay-to-3D-Reconstructor
 
 # XRay → 3D Reconstructor
 
